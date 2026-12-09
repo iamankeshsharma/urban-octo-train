@@ -5,34 +5,50 @@ import { experiences } from "../../constants";
 type props = {
     className?: string;
     children?: React.ReactNode;
-    position?: 'left' | 'right';
     data?: typeof experiences[0];
 }
 
-const ExperienceCard = ({ data, className, children, position = 'left' }: props) => {
-    return (
-        <div className={twMerge("relative w-full border border-secondary py-2 px-4 rounded-md ring ring-white/10", className)}>
-            {children}
-            <div className={twMerge("hidden lg:flex absolute top-1/2 -translate-y-1/2 items-center", position === 'left' ? '-left-[50px]' : '-right-[50px]')}>
-                <span className="bg-white size-4 rounded-full border" />
-                <div className="w-6 h-0 border" />
-                <span className="bg-white size-4 rounded-full border" />
-            </div>
-            <div className="flex flex-col gap-2">
-                <div className="flex flex-col items-start gap-2">
-                    <span className="text-sm">{data?.duration?.from} - <mark className="bg-transparent text-accent-yellow">{data?.duration?.to}</mark></span>
-                    <h2 className="text-md wrap-break-word">{data?.position} at <mark className="bg-transparent text-accent-blue font-semibold">{data?.company}</mark></h2>
-                </div>
-                <ul className="text-sm list-disc list-outside px-5 py-3">
-                    {
-                        data?.description?.map((desc, index) => (
-                            <li key={index}>{desc}</li>
-                        ))
-                    }
-                </ul>
-            </div>
-        </div >
-    )
+const ExperienceCard = ({
+  data,
+  className,
+  children,
+}: props) => {
+  return (
+    <div
+      className={twMerge(
+        'relative w-full border border-secondary py-4 px-5 rounded-md',
+        'ring ring-white/10 transition-colors duration-200',
+        'hover:border-white/30',
+        className
+      )}
+    >
+      {children}      
+
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-col items-start gap-2">
+          <span className="text-sm text-neutral-300">
+            {data?.duration?.from} -{' '}
+            <mark className="bg-transparent text-accent-yellow">
+              {data?.duration?.to}
+            </mark>
+          </span>
+
+          <h3 className="text-base font-medium leading-relaxed break-words">
+            {data?.position} at{' '}
+            <mark className="bg-transparent text-accent-blue font-semibold">
+              {data?.company}
+            </mark>
+          </h3>
+        </div>
+
+        <ul className="text-sm leading-relaxed list-disc list-outside pl-5 py-3 space-y-1">
+          {data?.description?.map((desc, index) => (
+            <li key={index}>{desc}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
 };
 
 export default ExperienceCard;

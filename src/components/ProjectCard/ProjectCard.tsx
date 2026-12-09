@@ -1,32 +1,71 @@
-import { twMerge } from "tailwind-merge";
-import { projects } from "../../constants";
+import { twMerge } from 'tailwind-merge'
+import { projects } from '../../constants'
 
 type props = {
-    project: typeof projects[0];
-    className?: string;
-    children?: React.ReactNode;
+  project: (typeof projects)[number]
+  className?: string
+  children?: React.ReactNode
 }
 
 const ProjectCard = ({ project, className, children }: props) => {
-    return (
-        <div className={twMerge(`w-full lg:w-96 flex flex-col justify-start border border-gray-500 rounded-lg p-5 gap-3`, className)}>
-            {children}
-            <h2 className="text-xl font-bold">{project?.name}</h2>
-            <div className="relative w-full h-full flex flex-col justify-between items-evenly">
-                <div className="flex flex-col gap-2">
-                    <p className="text-sm h-20 overflow-hidden text-clip">{project?.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                        {project?.tags?.map((tag, index) => (
-                            <span key={index} className="text-xs rounded-full border border-gray-500 px-2 py-1 whitespace-nowrap text-gray-500">{tag}</span>
-                        ))}
-                    </div>
-                </div>
-                <a href={project?.link} target="_blank" rel="noopener noreferrer" className="hover:border-accent-blue transition-all duration-300 border-b py-1 w-fit">
-                    codebase
-                </a>
-            </div>
-        </div>
-    );
-};
+  return (
+    <article
+      className={twMerge(
+        'group flex h-full min-w-0 flex-col rounded-lg border border-white/15 p-5 gap-5',
+        'transition-colors duration-300 hover:border-accent-blue/60',
+        className
+      )}
+    >
+      {children}
 
-export default ProjectCard;
+      <div className="flex flex-col gap-3">
+        <h3 className="text-xl font-bold break-words transition-colors group-hover:text-accent-blue">
+          {project.name}
+        </h3>
+
+        <p className="text-sm leading-relaxed text-neutral-300">
+          {project.description}
+        </p>
+
+        <div className="flex flex-wrap gap-2">
+          {project.tags?.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-white/20 px-2.5 py-1 text-xs text-neutral-300"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-auto flex flex-wrap items-center gap-5 pt-2">
+        {project.link && (
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-sm text-neutral-300 transition-colors hover:text-accent-blue"
+          >
+            Codebase
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+
+        {project.liveLink && (
+          <a
+            href={project.liveLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-sm text-accent-green transition-colors hover:text-white"
+          >
+            Live Demo
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    </article>
+  )
+}
+
+export default ProjectCard

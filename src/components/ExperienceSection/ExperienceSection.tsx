@@ -9,30 +9,59 @@ type props = {
     id?: string;
 };
 
-const ExperienceSection = ({ id, data, className, children }: props) => {
-    return (
-        <section id={id} className={twMerge(`w-full flex flex-col justify-between items-between py-20 px-5 lg:px-60 gap-10`, className)}>
-            {children}
-            <h2 className="text-2xl font-bold text-accent-green">&lt;Experience /&gt;</h2>
-            <div className="relative flex h-full w-full">
-                <div className="flex flex-col justify-evenly gap-10 w-full">
-                    {
-                        data?.map((item, index) => (
-                            <div key={index} className={twMerge("flex justify-center", index % 2 !== 0 ? "justify-start lg:justify-end lg:ml-20" : "justify-start lg:mr-20")}>
-                                <ExperienceCard className="w-full lg:w-1/2" data={item} position={
-                                    index % 2 !== 0 ? "left" : "right"
-                                } />
-                            </div>
-                        ))
-                    }
-                </div>
+const ExperienceSection = ({
+  id,
+  data,
+  className,
+  children,
+}: props) => {
+  return (
+    <section
+      id={id}
+      className={twMerge(
+        'w-full flex flex-col py-20 px-5 sm:px-8 lg:px-12 xl:px-20 2xl:px-32 gap-10',
+        className
+      )}
+    >
+      {children}
 
-                <div className="hidden lg:flex absolute top-0 lg:left-1/2 lg:-translate-x-1/2 h-full border">
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 size-3 rounded-full border bg-white"></div>
-                    <div className="absolute bottom-0 left-1/2 -translate-x-1/2 size-3 rounded-full border bg-white"></div>
-                </div>
-            </div>
-        </section>
-    )
+      <h2 className="text-2xl font-bold text-accent-green">
+        &lt;Experience /&gt;
+      </h2>
+
+      <div className="relative w-full">
+        {/* Timeline line */}
+        <div className="hidden lg:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 border-l border-white/70">
+          <span className="absolute z-10 -top-10 left-1/2 -translate-x-1/2">PRESENT</span>
+          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 size-3 rounded-full bg-white" />
+          <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 size-3 rounded-full bg-white" />
+          {data && <span className="absolute z-10 -bottom-10 left-1/2 -translate-x-1/2 w-fit whitespace-nowrap">{data[data?.length-1].duration.from}</span>}
+        </div>
+
+        {/* Experience items */}
+        <div className="flex flex-col gap-10 lg:gap-12">
+          {data?.map((item, index) => {
+            const isRight = index % 2 === 1;
+
+            return (
+              <div
+                key={`${item.company}-${item.duration?.from}`}
+                className={twMerge(
+                  'flex w-full justify-start',
+                  isRight ? 'lg:justify-end' : 'lg:justify-start'
+                )}
+              >
+                <ExperienceCard
+                  className="w-full lg:w-[calc(50%-3rem)]"
+                  data={item}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 };
+
 export default ExperienceSection;
