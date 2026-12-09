@@ -1,5 +1,6 @@
 import { twMerge } from 'tailwind-merge'
 import { projects } from '../../constants'
+import ProjectImage from '../ui/ProjectImage'
 
 type props = {
   project: (typeof projects)[number]
@@ -17,6 +18,8 @@ const ProjectCard = ({ project, className, children }: props) => {
       )}
     >
       {children}
+
+      <ProjectImage src={project.image} alt={`${project.name} preview`} />
 
       <div className="flex flex-col gap-3">
         <h3 className="text-xl font-bold break-words transition-colors group-hover:text-accent-blue">
