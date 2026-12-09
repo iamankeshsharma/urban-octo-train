@@ -2,20 +2,20 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import Footer from './Footer';
 
-// Mock Icon component
-const MockIcon = () => <div data-testid="mock-icon">Icon</div>;
 
 // Mock data
 const mockSocialLinks = [
     {
         name: 'Twitter',
         url: 'https://twitter.com/test',
-        icon: MockIcon
+        icon: 'MockIcon',
+        fill:undefined
     },
     {
         name: 'GitHub',
         url: 'https://github.com/test',
-        icon: MockIcon
+        icon: 'MockIcon',
+        fill:undefined
     }
 ];
 

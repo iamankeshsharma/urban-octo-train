@@ -1,3 +1,4 @@
+
 import { twMerge } from 'tailwind-merge'
 import { projects } from '../../constants'
 import ProjectImage from '../ui/ProjectImage'
@@ -19,7 +20,10 @@ const ProjectCard = ({ project, className, children }: props) => {
     >
       {children}
 
-      <ProjectImage src={project.image} alt={`${project.name} preview`} />
+      <ProjectImage
+        src={project.image}
+        alt={`${project.name} project preview`}
+      />
 
       <div className="flex flex-col gap-3">
         <h3 className="text-xl font-bold break-words transition-colors group-hover:text-accent-blue">
@@ -30,16 +34,16 @@ const ProjectCard = ({ project, className, children }: props) => {
           {project.description}
         </p>
 
-        <div className="flex flex-wrap gap-2">
+        <ul className="flex flex-wrap gap-2" aria-label={`${project.name} technologies`}>
           {project.tags?.map((tag) => (
-            <span
+            <li
               key={tag}
               className="rounded-full border border-white/20 px-2.5 py-1 text-xs text-neutral-300"
             >
               {tag}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
       <div className="mt-auto flex flex-wrap items-center gap-5 pt-2">
@@ -48,7 +52,8 @@ const ProjectCard = ({ project, className, children }: props) => {
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-neutral-300 transition-colors hover:text-accent-blue"
+            aria-label={`Codebase: ${project.name}`}
+            className="flex items-center gap-2 text-sm text-neutral-300 transition-colors hover:text-accent-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-blue"
           >
             Codebase
             <span aria-hidden="true">↗</span>
@@ -60,7 +65,8 @@ const ProjectCard = ({ project, className, children }: props) => {
             href={project.liveLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-accent-green transition-colors hover:text-white"
+            aria-label={`View live demo of ${project.name}`}
+            className="flex items-center gap-2 text-sm text-accent-green transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-green"
           >
             Live Demo
             <span aria-hidden="true">↗</span>
