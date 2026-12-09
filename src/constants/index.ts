@@ -110,13 +110,6 @@ export const experiences = [
 
 export const projects = [
   {
-    name: 'Weather App',
-    description:
-      'A React-based weather application that fetches and displays city weather information using the OpenWeatherMap API.',
-    tags: ['react', 'openweathermap', 'api integration'],
-    link: 'https://github.com/iamankeshsharma/weather-app',
-  },
-  {
     name: 'PresenterCanvasOverlay',
     description:
       'A computer vision prototype that captures screen content or application windows and overlays a live camera feed. Uses OpenCV and MediaPipe for real-time visual processing.',
@@ -160,6 +153,14 @@ export const projects = [
     tags: ['react 18', 'tailwind css 3', 'figma', 'cloudflare turnstile'],
     link: 'https://github.com/iamankeshsharma/urban-octo-train',
     liveLink: 'https://ankeshsde.vercel.app/',
+  },
+  {
+    name: 'Weather App',
+    description:
+      'A React-based weather application that fetches and displays city weather information using the OpenWeatherMap API.',
+    tags: ['react', 'openweathermap', 'api integration'],
+    link: 'https://github.com/iamankeshsharma/weather-app',
+    liveLink: 'https://shayadmausam.vercel.app/',
   },
 ]
 
