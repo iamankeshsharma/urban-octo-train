@@ -1,15 +1,18 @@
+
 type ProjectImageProps = {
-  src?: string;
-  alt: string;
-  className?: string;
-};
+  src?: string
+  alt: string
+  className?: string
+  priority?: boolean
+}
 
 const ProjectImage = ({
   src,
   alt,
   className = '',
+  priority = false,
 }: ProjectImageProps) => {
-  if (!src) return null;
+  if (!src) return null
 
   return (
     <div
@@ -18,11 +21,15 @@ const ProjectImage = ({
       <img
         src={src}
         alt={alt}
-        loading="lazy"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'}
+        decoding="async"
+        width="640"
+        height="360"
         className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
       />
     </div>
-  );
-};
+  )
+}
 
-export default ProjectImage;
+export default ProjectImage

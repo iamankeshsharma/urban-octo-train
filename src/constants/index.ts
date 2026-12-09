@@ -1,11 +1,3 @@
-import {
-  Github,
-  Twitter,
-  LinkedIn,
-  BlueSky,
-  Discord,
-} from '../components/ui/svgs'
-
 export const navLinks = [
   {
     name: 'Home',
@@ -111,7 +103,7 @@ export const experiences = [
 export const projects = [
   {
     name: 'PresenterCanvasOverlay',
-    image:'/assets/Presenter-Canvas-Overlay-Demo.png',
+    image:'/assets/Presenter-Canvas-Overlay-Demo.webp',
     description:
       'A computer vision prototype that captures screen content or application windows and overlays a live camera feed. Uses OpenCV and MediaPipe for real-time visual processing.',
     tags: ['python', 'opencv', 'mediapipe', 'computer vision'],
@@ -119,7 +111,7 @@ export const projects = [
   },
   {
     name: 'LittleBrother GUI',
-    image:'/assets/LittleBrother-GUI-OSINT-Demo.png',
+    image:'/assets/LittleBrother-GUI-OSINT-Demo.webp',
     description:
       'A graphical interface for LittleBrother, a CLI-based OSINT tool designed to support information research on individuals in France, Switzerland, Luxembourg and Belgium.',
     tags: ['osint', 'information gathering', 'gui application'],
@@ -127,7 +119,7 @@ export const projects = [
   },
   {
     name: 'VCAS - Voice Controlled Accessibility System',
-    image:'/assets/VCAS-Demo.png',
+    image:'/assets/VCAS-Demo.webp',
     description:
       'A Python-based accessibility prototype combining speech recognition, OCR and LLM-based command interpretation for voice-driven interaction with Windows applications.',
     tags: ['python', 'speech recognition', 'ocr', 'llm', 'accessibility'],
@@ -135,7 +127,7 @@ export const projects = [
   },
   {
     name: 'Canvas - Drawing Application',
-    image:'/assets/White-Canvas-Demo.png',
+    image:'/assets/White-Canvas-Demo.webp',
     description:
       'An interactive drawing application supporting multiple shapes, freehand pencil drawing, and diagram creation. Built drawing functionality from scratch using the HTML Canvas API, handling coordinates and rendering without third-party libraries. Used React Context to share drawing state and coordinate interactions between toolbar and canvas components.',
     tags: ['react 19', 'tailwind css 4', 'html canvas api', 'react context'],
@@ -144,7 +136,7 @@ export const projects = [
   },
   {
     name: 'Personal Blogging Website',
-    image:'/assets/ChaiDrivenDev-Developer-Blog-Demo.png',
+    image:'/assets/ChaiDrivenDev-Developer-Blog-Demo.webp',
     description:
       'A personal blogging website built with Next.js and Strapi CMS using a headless CMS architecture. Deployed Strapi on Render and the Next.js frontend on Vercel. Used SSG and ISR with hourly revalidation to address Render cold starts and reduce repeated CMS requests.',
     tags: ['next.js', 'react', 'tailwind css', 'strapi', 'ssg', 'isr'],
@@ -153,7 +145,7 @@ export const projects = [
   },
   {
     name: 'Developer Portfolio',
-    image:'/assets/Developer-Portfolio-Demo.png',
+    image:'/assets/Developer-Portfolio-Demo.webp',
     description:
       'Designed and developed a personal portfolio from scratch, creating UI designs in Figma and building reusable frontend components. Integrated Cloudflare Turnstile for contact form spam protection and Discord to receive submissions without a paid email service.',
     tags: ['react 18', 'tailwind css 3', 'figma', 'cloudflare turnstile'],
@@ -162,7 +154,7 @@ export const projects = [
   },
   {
     name: 'Weather App',
-    image:'/assets/Weather-App-Demo.png',
+    image:'/assets/Weather-App-Demo.webp',
     description:
       'A React-based weather application that fetches and displays city weather information using the OpenWeatherMap API.',
     tags: ['react', 'openweathermap', 'api integration'],
@@ -175,26 +167,27 @@ export const socialLinks = [
   {
     name: 'BlueSky',
     url: 'https://bsky.app/profile/iamankeshsharma.bsky.social',
-    icon: BlueSky,
+    icon: 'BlueSky',
   },
   {
     name: 'Discord',
     url: 'https://discord.com/users/codewithchai',
-    icon: Discord,
+    icon: 'Discord',
   },
   {
     name: 'LinkedIn',
     url: 'https://www.linkedin.com/in/ankesh054/',
-    icon: LinkedIn,
+    icon: 'LinkedIn',
   },
   {
     name: 'Twitter',
     url: 'https://x.com/imankeshsharma',
-    icon: Twitter,
+    icon: 'Twitter',
   },
   {
     name: 'Github',
     url: 'https://github.com/iamankeshsharma',
-    icon: Github,
+    icon: 'Github',
+    fill:false,
   },
 ]

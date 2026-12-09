@@ -1,42 +1,47 @@
-import { SkillIcon } from './SkillIcon';
+
+import { SimpleIcon } from './SimpleIcon'
 
 type SkillsGroups = Record<
   string,
   {
-    label: string;
-    skills: string[];
+    label: string
+    skills: string[]
   }
->;
+>
 
 type SkillsStripProps = {
-  groups: SkillsGroups;
-};
+  groups: SkillsGroups
+}
 
 export const SkillsStrip = ({ groups }: SkillsStripProps) => {
   return (
-    <div className="flex flex-col flex-wrap justify-center gap-x-12 gap-y-8 w-full">
+    <div className="flex w-full flex-col flex-wrap justify-center gap-x-12 gap-y-8">
       {Object.entries(groups).map(([category, group]) => (
         <div
           key={category}
           className="flex flex-col items-center gap-4"
         >
-          <span className="text-xs font-medium tracking-widest uppercase text-neutral-500">
+          <h2 className="text-xs font-medium tracking-widest uppercase text-neutral-400">
             {group.label}
-          </span>
+          </h2>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <ul
+            aria-label={`${group.label} skills`}
+            className="flex flex-wrap items-center justify-center gap-4"
+          >
             {group.skills.map((skill) => (
-              <div
+              <li
                 key={skill}
-                className="flex items-center justify-center shrink-0 opacity-80 hover:opacity-100 transition-opacity"
+                className="flex shrink-0 items-center justify-center opacity-80 transition-opacity hover:opacity-100"
                 title={skill}
               >
-                <SkillIcon name={skill} size={36} />
-              </div>
+                <SimpleIcon name={skill} size={36} />
+                <span className="sr-only">{skill}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       ))}
     </div>
-  );
-};
+  )
+}

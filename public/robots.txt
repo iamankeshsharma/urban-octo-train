@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ankeshsde.vercel.app/sitemap.xml
