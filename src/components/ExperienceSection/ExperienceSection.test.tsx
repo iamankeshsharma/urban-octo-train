@@ -1,10 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import ExperienceSection from './ExperienceSection';
 import { describe, it, expect, vi } from 'vitest';
+import type {experiences} from './../../constants';
 
 // Mock the child component to isolate the section test
 vi.mock('../ExperienceCard', () => ({
-    default: ({ position, data }: any) => (
+    default: ({ position, data }:{
+        data: (typeof experiences)[number];
+        position: string;
+    }) => (
         <div data-testid="experience-card">
             {data.company} - {position}
         </div>
