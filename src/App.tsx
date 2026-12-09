@@ -15,16 +15,14 @@ function App() {
         className="fixed left-0 right-0 top-0 z-50 bg-neutral-900 lg:opacity-70"
       />
 
-      <HeroSection id="home" />
+      <main className="w-full">
+        <HeroSection id="home" />
+        <ExperienceSection data={experiences} id="experience" />
+        <ProjectSection data={projects} id="projects" />
+        <ContactUs id="contact" className="h-full" />
+      </main>
 
-      <ExperienceSection data={experiences} id="experience" />
-
-      <ProjectSection data={projects} id="projects" />
-
-      <ContactUs id="contact" className="h-full">
-        <Footer data={socialLinks} />
-      </ContactUs>
-
+      <Footer data={socialLinks} />
       <FooterNote />
     </div>
   )
